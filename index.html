@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>브레드보드 스튜디오</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand-block">
+        <p class="eyebrow">기초 아날로그 실험</p>
+        <h1>브레드보드 스튜디오</h1>
+        <p class="brand-copy">
+          실험 전에 주차별 부품을 확인하고, 브레드보드 배치를 미리 설계할 수 있는 예습용 도구입니다.
+        </p>
+      </div>
+
+      <section class="sidebar-section">
+        <div class="section-heading">
+          <h2>작업 모드</h2>
+        </div>
+        <div id="modeSwitch" class="mode-switch" aria-label="작업 모드 선택">
+          <button class="mode-chip active" type="button" data-mode="week">주차별 실험</button>
+          <button class="mode-chip" type="button" data-mode="sandbox">샌드박스</button>
+        </div>
+      </section>
+
+      <section class="sidebar-section">
+        <div class="section-heading">
+          <h2>주차 이동</h2>
+          <span id="weekCount" class="section-meta"></span>
+        </div>
+        <div id="weekList" class="week-list" aria-label="주차 선택"></div>
+      </section>
+
+      <section class="sidebar-section">
+        <div class="section-heading">
+          <h2>사용 방법</h2>
+        </div>
+        <ul class="tips-list">
+          <li>주차를 선택하면 해당 실험의 부품과 학습 목표가 표시됩니다.</li>
+          <li>샌드박스 모드에서는 주차 제한 없이 공통 부품을 자유롭게 시험할 수 있습니다.</li>
+          <li>배치 가능한 부품을 고른 뒤 브레드보드 홀을 눌러 배치하세요.</li>
+          <li>주차별 설계안과 샌드박스 배치는 현재 브라우저에 각각 자동 저장됩니다.</li>
+        </ul>
+      </section>
+    </aside>
+
+    <main class="main-panel">
+      <section class="hero-panel">
+        <div>
+          <p class="eyebrow" id="heroWeekLabel">주차</p>
+          <h2 id="weekTitle">불러오는 중...</h2>
+          <p id="weekSummary" class="hero-summary"></p>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-card">
+            <span class="stat-label">학습 목표</span>
+            <strong id="weekGoal">-</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">배치된 부품</span>
+            <strong id="placedCount">0</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">사용 가능 부품</span>
+            <strong id="availableCount">0</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="content-grid">
+        <section class="panel inventory-panel">
+          <div class="panel-header">
+            <div>
+              <p id="inventoryEyebrow" class="eyebrow">부품 목록</p>
+              <h3 id="inventoryTitle">이번 주 사용 가능 부품</h3>
+            </div>
+            <span id="inventoryHint" class="panel-meta"></span>
+          </div>
+          <div id="inventoryList" class="inventory-list"></div>
+        </section>
+
+        <section class="panel board-panel">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">작업 공간</p>
+              <h3>브레드보드 배치도</h3>
+            </div>
+            <div class="toolbar">
+              <button id="clearWeekBtn" class="secondary-btn" type="button">이번 주 초기화</button>
+              <button id="exportBtn" class="secondary-btn" type="button">JSON 복사</button>
+            </div>
+          </div>
+
+          <div class="board-status">
+            <div class="status-chip">
+              <span class="status-label">선택된 도구</span>
+              <strong id="activeToolLabel">선택 없음</strong>
+            </div>
+            <div class="status-chip">
+              <span class="status-label">배치 안내</span>
+              <strong id="placementGuide">부품을 선택하면 배치 방법이 표시됩니다.</strong>
+            </div>
+          </div>
+
+          <div class="board-wrapper">
+            <svg id="breadboardSvg" class="breadboard-svg" viewBox="0 0 980 560" role="img" aria-label="인터랙티브 브레드보드"></svg>
+          </div>
+        </section>
+
+        <section class="panel placements-panel">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">현황</p>
+              <h3>선택 / 배치 현황</h3>
+            </div>
+          </div>
+
+          <div class="inspector-block">
+            <div class="placements-heading">
+              <h4>선택된 부품</h4>
+              <span id="selectionState"></span>
+            </div>
+            <div id="inspectorPanel" class="inspector-panel"></div>
+          </div>
+
+          <div class="placements-block">
+            <div class="placements-heading">
+              <h4>배치된 부품 목록</h4>
+              <span id="placementSummary"></span>
+            </div>
+            <div id="placementList" class="placement-list"></div>
+          </div>
+
+          <div id="appMessage" class="message-bar" aria-live="polite"></div>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
